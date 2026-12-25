@@ -1,6 +1,6 @@
 // @ts-types="npm:@types/express"
 import express from "express";
-import { saveEntriesAsCSV } from "./entries.ts";
+import { entriesCSVPath, saveEntriesAsCSV } from "./entries.ts";
 import analyticsRouter from "./server/analytics.ts";
 import process from "node:process";
 import { bot } from "./bot.ts";
@@ -49,7 +49,7 @@ app.get("/entries", async (req, res, next) => {
     await saveEntriesAsCSV();
     res.attachment("./entries.csv");
     res.header("Content-Type", "text/csv");
-    res.status(200).send(fs.readFileSync("./entries.csv"));
+    res.status(200).send(fs.readFileSync(entriesCSVPath));
   } catch (e) {
     next(e);
     return;
