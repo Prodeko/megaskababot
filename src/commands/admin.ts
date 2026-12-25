@@ -11,6 +11,7 @@ import { formatEntry, formatEntryWithUser } from "../common/utils.ts";
 import { isBigInteger, isEntry } from "../common/validators.ts";
 import {
   amountToValidate,
+  entriesCSVPath,
   fileIdsForUserId,
   fileIdsForUsername,
   getEntriesByUserId,
@@ -371,7 +372,7 @@ export const csv = async (
 
   try {
     await saveEntriesAsCSV();
-    const document = new InputFile("entries.csv");
+    const document = new InputFile(entriesCSVPath);
     await ctx.replyWithDocument(document);
   } catch (e) {
     console.error(e);

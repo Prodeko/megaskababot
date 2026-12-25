@@ -1,4 +1,6 @@
 import * as fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 
 import { prisma } from "../prisma/client.ts";
 import type { CreateEntry, Entry, EntryWithUser } from "./common/types.ts";
@@ -150,6 +152,8 @@ export const updateEntry = (id: number, data: Partial<Entry>) =>
     data,
   });
 
+export const entriesCSVPath = path.join(os.tmpdir(), "entries.csv");
+
 export const saveEntriesAsCSV = async () => {
   const entries = (await getAllEntries()) as unknown as EntryWithUser[];
 
@@ -179,5 +183,5 @@ export const saveEntriesAsCSV = async () => {
   }));
 
   const csv = arrayToCSV(headers, flattenedEntries);
-  fs.writeFileSync("entries.csv", csv);
+  fs.writeFileSync(entriesCSVPath, csv);
 };
