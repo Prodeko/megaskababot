@@ -1,0 +1,19 @@
+name: Release to the cluster
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  release:
+    # Azure refuses the release identity to a run of any other branch.
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      id-token: write
+      contents: read
+    uses: Prodeko/release-workflow/.github/workflows/release.yml@main
+    with:
+      app: megaskababot
+      image: megaskababot/megaskababot
+      client-id: ${{ vars.CLUSTER_RELEASE_CLIENT_ID }}

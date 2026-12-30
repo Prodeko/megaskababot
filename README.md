@@ -45,6 +45,12 @@ Botti tarvitsee seuraavat ympäristömuuttujat toimiakseen:
 - DATABASE_URL: Postgres-tietokannan URL.
   (esim.`DATABASE_URL=postgres://dev-user:dev-password@db:5432/dev-megaskababot`)
 
+Kubernetes-klusteriin botti julkaistaan käsin ajamalla GitHub Actionsissa
+workflow "Release to the cluster" `main`-haarasta. Klusterin kuvaa
+[Prodeko/infrastructure](https://github.com/Prodeko/infrastructure). Siellä
+`tofu -chdir=tofu/apps output releases` tulostaa client ID:n, joka on tämän
+repositorion muuttujassa `CLUSTER_RELEASE_CLIENT_ID`.
+
 ## Migraatiot
 
 Tuotantotietokannan migraatiot saa luotua komennolla
