@@ -65,9 +65,15 @@ export type User = UserWithoutTime & {
   createdAt: Date;
 };
 
-export type CreateEntry = {
-  distance: number;
+export type EntryProof = {
   fileIds: string[];
+  caption: string | null;
+  /** Telegram's id for the album the photos were sent in, if any */
+  mediaGroupId: string | null;
+};
+
+export type CreateEntry = EntryProof & {
+  distance: number;
   sport: Sport;
   userId: number;
   doublePoints: boolean;

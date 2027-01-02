@@ -35,6 +35,31 @@ const admins = new Set();
 const underValidation = new Map<number, number>();
 const removeConsideration = new Map<number, number>();
 
+// Telegram's limit for captions sent by bots
+const MAX_CAPTION_LENGTH = 1024;
+
+// Emojis take up several units of Telegram's limit, so _.truncate, which counts
+// each of them as one character, could leave the caption too long.
+const truncateCaption = (caption: string) =>
+  caption.length <= MAX_CAPTION_LENGTH
+    ? caption
+    // toWellFormed replaces an emoji that was cut in half
+    : `${caption.slice(0, MAX_CAPTION_LENGTH - 1).toWellFormed()}…`;
+
+/**
+ * Builds the album of an entry's photos. Telegram shows the caption below the
+ * whole album when only the first photo has one.
+ */
+const entryPhotos = (
+  { fileIds, caption }: { fileIds: string[]; caption: string | null },
+) =>
+  fileIds.map((id, i) =>
+    InputMediaBuilder.photo(
+      id,
+      i === 0 && caption ? { caption: truncateCaption(caption) } : {},
+    )
+  );
+
 const performPistokoe = async (
   ctx: ChatTypeContext<MegaskabaContext, "private">,
 ) => {
@@ -49,8 +74,7 @@ const performPistokoe = async (
 
   await notValidated(ctx);
 
-  const photos = entry.fileIds.map((id) => InputMediaBuilder.photo(id));
-  await ctx.replyWithMediaGroup(photos);
+  await ctx.replyWithMediaGroup(entryPhotos(entry));
 
   await ctx.reply(
     formatEntryWithUser(entry as unknown as EntryWithUser),
@@ -82,8 +106,7 @@ export const validate = async (
 
   underValidation.set(ctx.chat.id, entry.id);
 
-  const photos = entry.fileIds.map((id) => InputMediaBuilder.photo(id));
-  await ctx.replyWithMediaGroup(photos);
+  await ctx.replyWithMediaGroup(entryPhotos(entry));
 
   await ctx.reply(
     formatEntryWithUser(entry as unknown as EntryWithUser),
@@ -345,9 +368,7 @@ export const remove = async (
   const entry = await getEntry(idToRemove);
   if (entry != null) {
     removeConsideration.set(ctx.chat.id, entry!.id);
-    const photos = entry.fileIds.map((id) => InputMediaBuilder.photo(id));
-    await ctx.replyWithMediaGroup(photos);
-    //await ctx.replyWithPhoto(entry!.fileId);
+    await ctx.replyWithMediaGroup(entryPhotos(entry));
     await ctx.reply(
       // TODO: Remove type cast
       formatEntryWithUser(entry as unknown as EntryWithUser),
