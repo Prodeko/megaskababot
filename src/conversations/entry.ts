@@ -38,14 +38,14 @@ export async function entry(
 
   const enteredSport = await sport(conversation, ctx);
   const enteredDistance = await distance(conversation, ctx, enteredSport);
-  const enteredImage = await image(conversation, ctx);
+  const proof = await image(conversation, ctx);
 
   await conversation.external(() =>
     saveEntry({
       distance: enteredDistance,
       sport: enteredSport,
       doublePoints: false,
-      fileIds: enteredImage,
+      ...proof,
       userId: ctx.chatId,
     })
   );

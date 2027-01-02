@@ -124,6 +124,37 @@ export async function saveEntry(entry: CreateEntry): Promise<Entry> {
   }) as unknown as Entry;
 }
 
+/**
+ * Adds a photo to the entry created from the same album
+ * @returns false if the user has no entry from that album
+ */
+export const addAlbumPhoto = async (
+  { userId, mediaGroupId, fileId, caption }: {
+    userId: number;
+    mediaGroupId: string;
+    fileId: string;
+    caption: string | null;
+  },
+): Promise<boolean> => {
+  const entry = await prisma.entry.findFirst({
+    where: { userId, mediaGroupId },
+  });
+  if (!entry) return false;
+
+  // Telegram may deliver the same message again
+  if (entry.fileIds.includes(fileId)) return true;
+
+  await prisma.entry.update({
+    where: { id: entry.id },
+    data: {
+      fileIds: { push: fileId },
+      ...(caption &&
+        { caption: entry.caption ? `${entry.caption}\n${caption}` : caption }),
+    },
+  });
+  return true;
+};
+
 export const fileIdsForUserId = async (userId: bigint) => {
   const foundEntries = await prisma.entry.findMany({
     where: { userId },

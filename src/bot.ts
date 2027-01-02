@@ -19,6 +19,7 @@ import {
   valid2x,
   validate,
 } from "./commands/admin.ts";
+import albumPhoto from "./commands/albumPhoto.ts";
 import entries from "./commands/entries.ts";
 import help from "./commands/help.ts";
 import removeLatestCommand from "./commands/removeLatest.ts";
@@ -73,6 +74,10 @@ privateBot.use(async (ctx: MegaskabaContext, next: NextFunction) => {
   console.log("UPDATE POST SESSION: ", ctx?.update);
   await next();
 });
+
+// Must be before the conversations, so that the rest of an album isn't taken as
+// input for a new conversation
+privateBot.on("message:photo", albumPhoto);
 
 // conversations
 privateBot.use(createConversation(privacy));

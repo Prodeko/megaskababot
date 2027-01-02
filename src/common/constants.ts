@@ -10,6 +10,7 @@ export const PRIVACY_POLICY =
 guild and the year you started your studies in, in a database that is maintained by Prodeko. \
 Additionally, for every entry that you make, its timestamp, the distance travelled, and the sport are saved to the same database. \
 Images that you send are handled by Telegram, but they can be accessed by Megaskaba administrators. \
+Captions that you add to your images are also saved to the same database. \
 \
 The names and scores of top performers will be published weekly in a public leaderboard. \
 \
@@ -82,9 +83,9 @@ export const POSITIVE_NUMBER_MESSAGE = "Please give a positive number 👀";
 export const MAX_ENTRY_DISTANCE_KM = 300;
 export const SUSPICIOUS_DISTANCE_MESSAGE =
   `Please give the distance in kilometers 👀. If you really did over ${MAX_ENTRY_DISTANCE_KM}km in one go, contact the admins`;
-export const IMAGE_PROOF_MESSAGE = "Please send proof as an image.";
-export const EXPECTED_IMAGE_MESSAGE =
-  "Oops! I expected to receive a single image.";
+export const IMAGE_PROOF_MESSAGE =
+  "Please send proof as an image. You can also send several images as one album, and add a caption.";
+export const EXPECTED_IMAGE_MESSAGE = "Oops! I expected to receive an image.";
 export const ENTRY_ADDED_MESSAGE = "Entry added!";
 
 export const SPORTS = [
